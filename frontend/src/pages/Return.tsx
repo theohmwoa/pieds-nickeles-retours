@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { productImage } from "@/images";
 import { api, REASON_LABELS, type Order, type ReturnOutcome, type ReturnReason } from "@/api";
 
 // Client connecté simulé : le chat s'ouvre depuis son espace client.
@@ -28,7 +29,7 @@ function OrderCard({ order, onClick }: { order: Order; onClick?: () => void }) {
       className="flex flex-row items-center gap-3 p-2 pr-4 transition-colors hover:bg-muted/60 data-[clickable=true]:cursor-pointer"
       data-clickable={!!onClick}
     >
-      <img src="https://placehold.co/600x400" alt={order.product} className="size-14 rounded-md object-cover" />
+      <img src={productImage(order.product, 200)} alt={order.product} className="size-14 rounded-md object-cover" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="font-medium">{order.product}</span>

@@ -30,7 +30,7 @@ def analyze_image(image: bytes, mime_type: str) -> ImageAnalysis:
 
     from langchain_anthropic import ChatAnthropic
 
-    llm = ChatAnthropic(model=settings.vision_model, api_key=settings.anthropic_api_key, temperature=0, max_tokens=512)
+    llm = ChatAnthropic(model=settings.vision_model, api_key=settings.anthropic_api_key, max_tokens=512)
     structured = llm.with_structured_output(ImageAnalysis)
     b64 = base64.b64encode(image).decode()
     return structured.invoke(
