@@ -1,3 +1,4 @@
+import logging
 import uuid
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -73,6 +74,7 @@ async def create_return(
         try:
             analysis = analyze_image(await photo.read(), photo.content_type or "image/jpeg")
         except Exception:
+            logging.exception("Analyse photo en échec")
             analysis = None  # IA indisponible -> revue humaine
 
     decision, ship_back, options, message = rules.decide(order, reason, analysis)

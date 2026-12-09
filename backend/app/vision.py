@@ -38,7 +38,7 @@ def analyze_image(image: bytes, mime_type: str) -> ImageAnalysis:
             SystemMessage(content=SYSTEM_PROMPT),
             HumanMessage(
                 content=[
-                    {"type": "image", "source_type": "base64", "data": b64, "mime_type": mime_type},
+                    {"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{b64}"}},
                     {"type": "text", "text": "Classe l'état de cette paire."},
                 ]
             ),
