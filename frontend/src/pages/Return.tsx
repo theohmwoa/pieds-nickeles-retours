@@ -185,7 +185,7 @@ export default function Return() {
     const voucher = order.price * (1 + out.voucher_bonus_pct / 100);
     const labels: Record<string, string> = {
       echange: `Échanger contre une autre taille`,
-      avoir: `Bon d'achat immédiat de ${euros(voucher)} (+${out.voucher_bonus_pct} %)`,
+      avoir: `Bon d'achat immédiat de ${euros(voucher)}` + (out.voucher_bonus_pct ? ` (+${out.voucher_bonus_pct} %)` : ""),
       remboursement: `Remboursement de ${euros(order.price)}`,
     };
     const ok = out.decision !== "refuse_hors_delai" && out.decision !== "revue_humaine";

@@ -13,7 +13,7 @@ Photo → IA → état
   porte  (confiance ≥ 0.6)     → retour QR code → déstockage     · avoir / remboursement   (hypothèse : pas de politique écrite dans le cas)
   abime  (confiance ≥ 0.6)     → pas de renvoi (évite 12 € de transport pour la benne) · avoir / remboursement
   confiance < 0.6 ou IA KO     → revue humaine
-Avoir = +10 % (piste d'Hélène). Échange proposé seulement si motif = taille.
+Bon d'achat = prix payé, disponible immédiatement (piste d'Hélène et Jean-Marc). Échange proposé seulement si motif = taille.
 ```
 
 ## Pages

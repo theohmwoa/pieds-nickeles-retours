@@ -8,8 +8,8 @@ from .models import Decision, ImageAnalysis, Order, ReturnReason, ShoeCondition
 # Seuil sous lequel on ne fait pas confiance à l'IA -> conseillère.
 MIN_CONFIDENCE = 0.6
 
-# Bonus offert si le client choisit un avoir plutôt qu'un remboursement (idée d'Hélène).
-VOUCHER_BONUS_PCT = 10
+# Bonus sur le bon d'achat (0 : le bon d'achat vaut le prix payé, son atout est d'être immédiat).
+VOUCHER_BONUS_PCT = 0
 
 
 def days_since_delivery(order: Order, today: date | None = None) -> int:
