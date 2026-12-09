@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le cimetière des retours · Hackathon Product Builders Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFEB; --paper:#FFFFFF; --ink:#1A1F1C; --muted:#5B625D; --line:#C9CEC8;
+  --kraft:#B98A55; --kraft-soft:#E6D3B8; --tape:#F2C230; --stamp:#C8372D;
+  --jury-bg:#1E2621; --jury-ink:#E9ECE8; --jury-muted:#A9B2AB; --jury-line:#3A453E;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#161A17; --paper:#1F2420; --ink:#E7EAE6; --muted:#A3AAA4; --line:#39413B;
+    --kraft:#D2A574; --kraft-soft:#3B3125; --tape:#E7B92C; --stamp:#E0584D;
+    --jury-bg:#0E110F; --jury-ink:#E9ECE8; --jury-muted:#9AA39C; --jury-line:#2E3631;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161A17; --paper:#1F2420; --ink:#E7EAE6; --muted:#A3AAA4; --line:#39413B;
+  --kraft:#D2A574; --kraft-soft:#3B3125; --tape:#E7B92C; --stamp:#E0584D;
+  --jury-bg:#0E110F; --jury-ink:#E9ECE8; --jury-muted:#9AA39C; --jury-line:#2E3631;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.075rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{list-style:none;margin:0 auto;padding:.6rem 1.25rem;max-width:1080px;display:flex;gap:1.4rem;overflow-x:auto;scrollbar-width:none}
+nav a{font-family:var(--cond);font-weight:600;font-size:1.05rem;text-decoration:none;white-space:nowrap;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav a.jury-link{color:var(--stamp)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.prose{max-width:68ch}
+
+/* hero : l'étiquette de retour */
+.hero{padding:3.5rem 0 3rem}
+.label{position:relative;background:var(--paper);border:2px solid var(--ink);max-width:760px;display:grid;grid-template-columns:1fr auto}
+.label-main{padding:1.6rem 1.8rem 1.8rem;border-right:2px dashed var(--ink)}
+.label-from{font-family:var(--cond);font-size:1rem;color:var(--muted);margin:0 0 .6rem}
+.hero h1{font-family:var(--cond);font-weight:800;font-size:clamp(2.8rem,8vw,5.4rem);line-height:.9;margin:0 0 1rem;letter-spacing:-.01em}
+.hero .pitch{margin:0;max-width:44ch;font-size:1.15rem}
+.label-side{width:118px;display:flex;flex-direction:column;justify-content:space-between;padding:1.2rem .9rem}
+.barcode{height:150px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.label-code{font-family:var(--cond);font-size:.95rem;text-align:center;margin-top:.5rem}
+.stamp{position:absolute;right:140px;top:-22px;transform:rotate(-8deg);border:3px solid var(--stamp);color:var(--stamp);font-family:var(--cond);font-weight:800;font-size:1.5rem;padding:.1rem .7rem;background:var(--paper);letter-spacing:.04em}
+.hero-meta{margin-top:1.4rem;font-family:var(--cond);font-size:1.15rem;color:var(--muted)}
+
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--cond);font-weight:800;font-size:clamp(2rem,4.5vw,2.8rem);line-height:1;margin:0 0 1.2rem}
+h3{font-family:var(--cond);font-weight:600;font-size:1.6rem;line-height:1.1;margin:2.2rem 0 .8rem}
+
+/* le cas */
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:2.5rem;align-items:start}
+.figures{background:var(--paper);border:1px solid var(--line)}
+.figures div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);font-size:.98rem}
+.figures div:last-child{border-bottom:0}
+.figures b{font-family:var(--cond);font-weight:600;font-size:1.15rem;white-space:nowrap}
+.figures .alert b{color:var(--stamp)}
+.motifs{margin-top:1rem}
+.motif{display:grid;grid-template-columns:9.5rem 1fr 3rem;align-items:center;gap:.6rem;font-size:.95rem;margin:.35rem 0}
+.motif .bar{height:12px;background:var(--kraft-soft)}
+.motif .bar i{display:block;height:100%;background:var(--kraft)}
+.motif span:last-child{font-family:var(--cond);font-weight:600;text-align:right}
+.problem{margin:2rem 0 0;padding:1.4rem 1.6rem;background:var(--tape);color:#1A1F1C;font-family:var(--cond);font-weight:800;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;max-width:780px}
+
+/* interviews */
+.people{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem}
+.people a{font-family:var(--cond);font-weight:600;font-size:1.05rem;text-decoration:none;border:1.5px solid var(--ink);padding:.25rem .8rem;background:var(--paper)}
+.people a:hover{background:var(--ink);color:var(--bg)}
+.interview{background:var(--paper);border:1px solid var(--line);padding:2rem 2rem 1.4rem;margin:0 0 2rem;max-width:780px}
+.interview h3{margin:0 0 .3rem;font-size:1.9rem}
+.who{margin:0 0 1.4rem;color:var(--muted);font-style:italic}
+.q{font-family:var(--cond);font-weight:600;font-size:1.2rem;margin:1.4rem 0 .3rem}
+.a{margin:0}
+
+/* top 10 */
+.board{background:var(--kraft);padding:2.4rem 1.25rem}
+.poster{position:relative;background:#FFFDF6;color:#1A1F1C;max-width:760px;margin:0 auto;padding:2.6rem 2rem 2rem;transform:rotate(-.6deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.poster::before,.poster::after{content:"";position:absolute;top:-12px;width:90px;height:26px;background:var(--tape);opacity:.9}
+.poster::before{left:30px;transform:rotate(-6deg)}
+.poster::after{right:30px;transform:rotate(5deg)}
+.poster h2{font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:.3rem}
+.poster .by{margin:0 0 1.6rem;font-style:italic;color:#5B625D}
+.poster ol{list-style:none;margin:0;padding:0;counter-reset:top}
+.poster li{counter-increment:top;display:grid;grid-template-columns:3.2rem 1fr;gap:.6rem;padding:.8rem 0;border-top:1px dashed #C9CEC8}
+.poster li::before{content:counter(top);font-family:var(--cond);font-weight:800;font-size:2.2rem;line-height:1;color:#C8372D}
+.poster li b{font-family:var(--cond);font-weight:600;font-size:1.25rem}
+
+/* outils */
+.table-scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--paper);font-size:.98rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem .9rem;border:1px solid var(--line)}
+th{font-family:var(--cond);font-weight:600;font-size:1.1rem}
+td:first-child{font-family:var(--cond);font-weight:600;font-size:1.1rem;width:22%}
+.timeline{display:flex;margin:1.6rem 0 .6rem;max-width:860px;border:1.5px solid var(--ink);background:var(--paper)}
+.timeline div{padding:.7rem .8rem;border-right:1.5px solid var(--ink);min-width:0}
+.timeline div:last-child{border-right:0}
+.timeline b{display:block;font-family:var(--cond);font-weight:800;font-size:1.5rem;line-height:1}
+.timeline span{font-size:.9rem;line-height:1.3;display:block;margin-top:.2rem}
+.t5{flex:5}.t15{flex:15}.t10{flex:10}.t45{flex:45}
+
+/* jury */
+.jury{background:var(--jury-bg);color:var(--jury-ink);border-top:0}
+.jury .warn{display:inline-block;border:2px solid var(--stamp);color:var(--stamp);font-family:var(--cond);font-weight:800;font-size:1.1rem;padding:.15rem .7rem;transform:rotate(-2deg);margin-bottom:1.2rem;background:transparent}
+.jury table{background:transparent;color:var(--jury-ink)}
+.jury th,.jury td{border-color:var(--jury-line)}
+.jury .muted{color:var(--jury-muted)}
+.twist{margin:1.2rem 0;padding:1.4rem 1.6rem;border-left:6px solid var(--tape);background:rgba(255,255,255,.05);font-style:italic;max-width:760px}
+.jury .note{max-width:68ch}
+.jury b.hl{color:var(--tape);font-family:var(--cond);font-weight:600;font-size:1.15rem}
+
+.jury ul{max-width:68ch;padding-left:1.2rem}.jury li{margin:.3rem 0}
+.sub{max-width:68ch}
+footer{padding:2rem 0 3rem;color:var(--muted);font-family:var(--cond);font-size:1rem}
+
+@media (max-width:760px){
+  .case-grid{grid-template-columns:1fr}
+  .label{grid-template-columns:1fr}
+  .label-main{border-right:0;border-bottom:2px dashed var(--ink)}
+  .label-side{width:auto;flex-direction:row;align-items:center;gap:1rem}
+  .barcode{height:48px;flex:1}
+  .stamp{right:14px;top:-18px;font-size:1.2rem}
+  .interview{padding:1.4rem 1.2rem 1rem}
+  .poster{padding:2.2rem 1.2rem 1.4rem}
+  .motif{grid-template-columns:7.5rem 1fr 2.6rem}
+  .timeline{flex-direction:column}
+  .timeline div{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .timeline div:last-child{border-bottom:0}
+}
+@media print{nav{display:none}.poster{transform:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sommaire">
+  <ul>
+    <li><a href="#cas">Le cas</a></li>
+    <li><a href="#interviews">Les interviews</a></li>
+    <li><a href="#top10">Le Top 10 de l’entrepôt</a></li>
+    <li><a href="#outils">Vos outils</a></li>
+    <li><a href="#soiree">La soirée</a></li>
+  </ul>
+</nav>
+
+<header class="wrap hero">
+  <div class="label">
+    <span class="stamp" aria-hidden="true">RETOUR</span>
+    <div class="label-main">
+      <p class="label-from">Expéditeur : Hackathon Product Builders Paris, mercredi 9 décembre</p>
+      <h1>Le cimetière des retours</h1>
+      <p class="pitch">Pieds Nickelés perd plus d’argent sur ses retours qu’elle n’en gagne. Vous avez 1h30 pour trouver comment réduire ce coût sans casser ce qui a fait son succès.</p>
+    </div>
+    <div class="label-side" aria-hidden="true">
+      <div class="barcode"></div>
+      <div class="label-code">PN 77 000</div>
+    </div>
+  </div>
+  <p class="hero-meta">5 interviews, 1 affiche d’entrepôt, vos outils, 1 surprise en cours de route.</p>
+</header>
+
+<main>
+<section id="cas">
+  <div class="wrap">
+    <h2>Le cas</h2>
+    <div class="case-grid">
+      <div class="prose">
+        <p>Pieds Nickelés est une marque française de sneakers créée en 2019 à Montreuil, vendue uniquement en ligne. Elle a grandi très vite grâce à une promesse simple : livraison et retour gratuits, sans condition, pendant 60 jours. Le cofondateur, Thomas, en a fait l’ADN de la marque.</p>
+        <p>Sauf qu’aujourd’hui, une paire sur trois revient.</p>
+        <p>Une contrainte de départ : Thomas refuse les retours payants. Un concurrent l’a fait l’an dernier et a perdu 20 % de ses ventes en six mois.</p>
+        <p>Pour vous aider, l’équipe produit a mené cinq interviews et récupéré l’affiche qui trône dans la salle de pause de l’entrepôt. À vous de creuser.</p>
+
+        <h3>Pourquoi les clients renvoient</h3>
+        <div class="motifs" role="list">
+          <div class="motif" role="listitem"><span>La taille</span><span class="bar"><i style="width:58%"></i></span><span>58 %</span></div>
+          <div class="motif" role="listitem"><span>Pas comme la photo</span><span class="bar"><i style="width:18%"></i></span><span>18 %</span></div>
+          <div class="motif" role="listitem"><span>Le confort</span><span class="bar"><i style="width:12%"></i></span><span>12 %</span></div>
+          <div class="motif" role="listitem"><span>Changé d’avis</span><span class="bar"><i style="width:12%"></i></span><span>12 %</span></div>
+        </div>
+      </div>
+      <div class="figures" aria-label="Chiffres clés">
+        <div><span>Chiffre d’affaires annuel</span><b>18 M€</b></div>
+        <div><span>Commandes par an</span><b>220 000</b></div>
+        <div class="alert"><span>Taux de retour</span><b>35 %</b></div>
+        <div><span>Retours par an</span><b>77 000</b></div>
+        <div><span>Coût moyen d’un retour (transport, traitement)</span><b>12 €</b></div>
+        <div><span>Paires invendables en neuf</span><b>1 sur 5</b></div>
+        <div><span>Perte moyenne sur une paire invendable</span><b>37 €</b></div>
+        <div><span>Commandes en 2 ou 3 pointures</span><b>22 %</b></div>
+        <div class="alert"><span>Coût total des retours</span><b>1,5 M€/an</b></div>
+        <div><span>Bénéfice net (après coût des retours)</span><b>1,2 M€/an</b></div>
+      </div>
+    </div>
+    <p class="problem">Comment réduire le coût des retours de Pieds Nickelés sans dégrader l’expérience client ?</p>
+  </div>
+</section>
+
+<section id="interviews">
+  <div class="wrap">
+    <h2>Les interviews</h2>
+    <div class="people">
+      <a href="#clara">Clara, cliente fidèle</a>
+      <a href="#jean-marc">Jean-Marc, client occasionnel</a>
+      <a href="#nadia">Nadia, service client</a>
+      <a href="#sofiane">Sofiane, entrepôt</a>
+      <a href="#helene">Hélène, finance</a>
+    </div>
+
+    <article class="interview" id="clara">
+      <h3>Clara, 29 ans, cliente fidèle</h3>
+      <p class="who">Cheffe de projet dans une agence de communication à Paris. 14 commandes chez Pieds Nickelés ces deux dernières années.</p>
+      <p class="q">Vous commandez souvent chez Pieds Nickelés ?</p>
+      <p class="a">Oh oui, trop. J’adore leurs modèles, ils sont beaux, pas chers, et surtout je sais que si ça va pas, je renvoie. C’est zéro risque. Mon copain dit que je suis leur meilleure cliente et leur pire cauchemar.</p>
+      <p class="q">Pourquoi leur pire cauchemar ?</p>
+      <p class="a">Parce que je commande toujours deux ou trois pointures. Je fais du 38 en général, mais chez eux ça dépend du modèle. La Sprint, je la prends en 39 parce qu’elle taille super petit. La Flâneuse, 38, nickel. La Rando Urbaine, j’ai jamais compris, j’ai essayé 38 et 39 et les deux étaient bizarres. Du coup maintenant je commande tout et je garde ce qui va.</p>
+      <p class="q">Et le guide des tailles sur le site ?</p>
+      <p class="a">(Rires) Vous l’avez vu ? C’est un tableau avec des centimètres, des pointures anglaises, américaines, je sais pas quoi. Il faut mesurer son pied sur une feuille avec un crayon. Personne fait ça. Moi j’ai fini par me faire un fichier Excel avec mes pointures par modèle. Je suis la seule à faire ça, je pense. Mes copines me l’ont demandé, d’ailleurs.</p>
+      <p class="q">Vos copines achètent aussi chez eux ?</p>
+      <p class="a">Oui, on fait des soirées essayage. Chacune commande sa sélection, on se retrouve chez moi avec du rosé, on essaie tout, on se donne des avis, et le lendemain on renvoie ce qui nous plaît pas. C’est notre petit rituel du vendredi. Honnêtement c’est super sympa.</p>
+      <p class="q">Et renvoyer, ça se passe comment ?</p>
+      <p class="a">C’est le seul truc pénible. Il faut aller à la poste ou en point relais, et le point relais près de chez moi, dans le 11e, ferme à 18h30, donc je dois y aller le samedi, et il y a toujours la queue. Parfois je laisse les colis traîner dix jours dans l’entrée. Une fois j’ai dépassé le délai, mais ils m’ont remboursée quand même.</p>
+      <p class="q">Si vous deviez changer une chose ?</p>
+      <p class="a">Si j’étais vraiment sûre de ma taille, je commanderais une seule paire, franchement. Je le fais pas par plaisir de renvoyer, je le fais parce que je sais pas. Chez Nike je fais du 38,5 partout, je commande une paire, point. Ici c’est la loterie.</p>
+      <p class="q">Vous avez déjà contacté le service client pour une taille ?</p>
+      <p class="a">Une fois. La dame était super, je lui ai dit ma pointure Nike et elle m’a dit direct « prenez du 39 sur ce modèle ». C’était la bonne. Mais j’ai attendu sa réponse deux jours, alors la fois d’après j’ai re-commandé trois tailles.</p>
+    </article>
+
+    <article class="interview" id="jean-marc">
+      <h3>Jean-Marc, 52 ans, client occasionnel</h3>
+      <p class="who">Comptable à Cergy. Une seule commande chez Pieds Nickelés, pour l’anniversaire de son fils de 17 ans.</p>
+      <p class="q">Racontez-nous votre commande.</p>
+      <p class="a">Mon fils voulait absolument une paire de Pieds Nickelés, la Sprint, en vert sauge. Il me l’a dit trois fois : vert sauge. Moi je savais même pas que c’était une couleur. Je commande, je reçois la boîte, j’ouvre, et c’est du vert treillis militaire. Il m’a regardé comme si je lui avais offert une paire de bottes de chasse.</p>
+      <p class="q">Sur la photo du site, c’était différent ?</p>
+      <p class="a">Sur mon ordinateur c’était vert clair, presque gris. Mon fils m’a dit que sur son téléphone c’était pareil. Après, j’ai lu les avis, et il y a au moins dix personnes qui se plaignent de la même chose. Si je les avais lus avant, j’aurais pas commandé.</p>
+      <p class="q">Et le retour ?</p>
+      <p class="a">Alors là. Il faut aller sur le site, remplir un formulaire, imprimer une étiquette. Je n’ai pas d’imprimante à la maison, qui a encore une imprimante ? J’ai dû l’imprimer au bureau, en cachette. Ensuite la poste, trois fois. La première fois c’était fermé, la deuxième il manquait je ne sais quel papier, la troisième c’était bon. Et comme j’avais jeté le carton d’origine, j’ai renvoyé les chaussures dans une boîte de céréales. Des Chocapic, je crois.</p>
+      <p class="q">Vous avez été remboursé rapidement ?</p>
+      <p class="a">Trois semaines. Trois semaines pendant lesquelles mon fils n’avait pas de chaussures pour son anniversaire, et moi pas d’argent pour en racheter. J’ai fini par lui acheter une autre paire en magasin, ailleurs.</p>
+      <p class="q">Qu’est-ce qui vous aurait arrangé ?</p>
+      <p class="a">Franchement, qu’on me donne un bon d’achat tout de suite, le jour même. J’aurais recommandé la bonne couleur direct, je me fichais du remboursement. Là, ils ont perdu la vente, et moi je ne recommanderai pas chez eux.</p>
+      <p class="q">Pas du tout ?</p>
+      <p class="a">Mon fils, lui, peut-être. Il dit que tout le monde en porte au lycée. Mais qu’il se débrouille avec sa carte bancaire.</p>
+    </article>
+
+    <article class="interview" id="nadia">
+      <h3>Nadia, conseillère service client</h3>
+      <p class="who">Chez Pieds Nickelés depuis 2021. Quatre conseillères dans l’équipe, environ 1 200 tickets par semaine.</p>
+      <p class="q">À quoi ressemble une journée type ?</p>
+      <p class="a">Des pieds. Beaucoup de pieds. Je pense que j’ai vu plus de pieds qu’un podologue. Les gens m’envoient des photos de leur pied posé à côté d’une règle, de leurs vieilles baskets, de l’étiquette dans la languette. Un monsieur m’a même envoyé une vidéo de lui en train de marcher.</p>
+      <p class="q">C’est quoi les demandes les plus fréquentes ?</p>
+      <p class="a">Un tiers des tickets, c’est « je prends quelle taille ? ». Ensuite « où est mon remboursement ? », puis les colis perdus. Le reste c’est un peu de tout. Une dame m’a demandé si nos chaussures pouvaient aller au lave-vaisselle.</p>
+      <p class="q">Comment vous répondez aux questions de taille ?</p>
+      <p class="a">Avec le temps, j’ai appris. Si la personne me dit sa pointure chez Nike, Adidas ou New Balance, je sais quasiment toujours quoi lui conseiller. La Sprint taille petit, il faut prendre une au-dessus. La Flâneuse taille normal. La Rando Urbaine est large, donc si quelqu’un a le pied fin, je lui dis de prendre une en dessous. J’ai tout ça dans ma tête, et sur un post-it collé sur mon écran.</p>
+      <p class="q">Et vos collègues ?</p>
+      <p class="a">Les anciennes, oui, elles savent. Les nouvelles, elles renvoient vers le guide des tailles. Qui ne sert à rien. Et quand je suis en congé, les clients attendent ou recommandent trois paires.</p>
+      <p class="q">Les clients vous donnent parfois des infos bizarres ?</p>
+      <p class="a">Ma préférée : « je fais la pointure de ma mère plus un ». J’ai répondu : et votre mère, elle fait combien ? Elle ne savait pas. On a fini par trouver, mais ça nous a pris quatre messages.</p>
+      <p class="q">Si vous aviez une baguette magique ?</p>
+      <p class="a">Je voudrais que ce que je sais, tout le monde puisse l’avoir, tout de suite, au moment où il commande. Pas deux jours après quand j’ai enfin le temps de répondre. Et je voudrais arrêter de répondre « votre remboursement est en cours » quinze fois par jour.</p>
+    </article>
+
+    <article class="interview" id="sofiane">
+      <h3>Sofiane, chef d’équipe à l’entrepôt</h3>
+      <p class="who">Responsable du quai retours à l’entrepôt de Gennevilliers. Six personnes dans son équipe.</p>
+      <p class="q">Qu’est-ce qui se passe quand un retour arrive ?</p>
+      <p class="a">On ouvre le colis, on regarde la paire, on décide si elle repart en stock neuf, en déstockage, ou à la benne. Tout à la main. On en traite à peu près 300 par jour. En janvier, c’est plutôt 900, et là c’est l’enfer, on met des bacs jusque dans le couloir.</p>
+      <p class="q">Comment vous décidez si une paire est revendable ?</p>
+      <p class="a">Ça dépend de qui regarde, honnêtement. Moi je suis sévère, une trace sous la semelle et c’est déstockage. Kevin, lui, il est plus cool. On n’a pas vraiment de règle écrite. On en a parlé plusieurs fois, mais personne n’a eu le temps de l’écrire.</p>
+      <p class="q">Beaucoup de paires sont abîmées ?</p>
+      <p class="a">Non, justement. La plupart reviennent nickel, jamais sorties de la boîte, ou juste essayées sur un tapis. Le problème c’est pas qu’elles sont abîmées, c’est qu’elles attendent. Une paire revient, elle attend en moyenne trois semaines dans un bac avant qu’on ait le temps de la traiter. Pendant ce temps, le site affiche « rupture » sur la pointure, et quelqu’un commande ailleurs.</p>
+      <p class="q">Et celles qui ne sont pas nickel ?</p>
+      <p class="a">Là on voit de tout. Des paires renvoyées avec de la boue sèche, des confettis, du sable. On voit très bien les gens qui achètent pour un mariage ou un festival et qui renvoient le lundi. On a même un client qu’on appelle le Collectionneur : 47 paires retournées cette année, toujours avec un petit mot gentil. On ne sait pas s’il est fan ou s’il se moque de nous.</p>
+      <p class="q">Vous pouvez refuser un retour ?</p>
+      <p class="a">En théorie oui, si la paire est portée. En pratique, la direction préfère rembourser pour éviter les mauvais avis. Donc on rembourse et on jette.</p>
+      <p class="q">Ce qui vous aiderait ?</p>
+      <p class="a">Savoir à l’avance ce qui arrive. Si je savais qu’un colis contient une paire neuve jamais portée, je la remettrais en stock le jour même. Et des règles claires pour le contrôle, pour que Kevin et moi on arrête de se disputer. Ah, et j’ai fait une affiche avec les meilleurs retours de l’année, elle est dans la salle de pause. Ça détend l’équipe.</p>
+    </article>
+
+    <article class="interview" id="helene">
+      <h3>Hélène, directrice financière</h3>
+      <p class="who">Arrivée il y a un an, après dix ans dans la grande distribution.</p>
+      <p class="q">Quelle est la situation, vue de chez vous ?</p>
+      <p class="a">Simple : les retours nous coûtent 1,5 M€ par an, et on gagne 1,2 M€. Donc sans les retours, on serait une très belle entreprise. Avec, on est une entreprise sympathique. Pour vous donner une idée, 1,5 M€, c’est huit ans de salaire du service client. Qui est d’ailleurs très occupé à parler de pieds.</p>
+      <p class="q">Qu’est-ce qui coûte le plus cher dans un retour ?</p>
+      <p class="a">Le transport, à peu près la moitié. Ensuite le traitement à l’entrepôt. Et puis il y a ce qu’on ne voit pas dans le coût direct : les paires qu’on jette, et celles qui dorment trois semaines dans un bac pendant qu’on affiche une rupture. Ça, ce sont des ventes perdues, et personne ne les compte.</p>
+      <p class="q">Pourquoi ne pas simplement faire payer les retours ?</p>
+      <p class="a">C’est ce que je propose à chaque comité de direction. Et à chaque fois, Thomas me regarde comme si j’avais proposé de supprimer le logo. Il a un argument : notre concurrent l’a fait et a perdu 20 % de ses ventes. Je ne suis pas sûre que ce soit uniquement à cause de ça, mais bon. C’est son entreprise.</p>
+      <p class="q">Qu’attendez-vous d’une solution ?</p>
+      <p class="a">Un impact chiffré en euros, visible dans six mois. Pas une belle intention. Si on me dit « on va réduire les retours », je demande : de combien, comment, et combien ça coûte à mettre en place. Et nos investisseurs posent exactement les mêmes questions, en moins poli.</p>
+      <p class="q">Il y a des pistes qui vous intéressent ?</p>
+      <p class="a">Je ne suis pas une femme de produit, c’est pour ça qu’on vous a fait venir. Mais je remarque une chose : on rembourse en argent, systématiquement. Dans la grande distribution, on proposait toujours un avoir d’abord. Une partie de l’argent restait dans la maison. Ici, personne n’y a jamais pensé.</p>
+    </article>
+  </div>
+</section>
+
+<section id="top10" class="board">
+  <div class="poster">
+    <h2>Le Top 10 des retours de l’année</h2>
+    <p class="by">Affiche réalisée par Sofiane, punaisée dans la salle de pause du quai retours. Votée par l’équipe.</p>
+    <ol>
+      <li><div><b>Le mariage de Julie et Mehdi.</b> Une paire de mocassins beiges revenue un lundi, confettis dans les semelles, et le carton du plan de table « Table 7 : les collègues » encore dans la boîte.</div></li>
+      <li><div><b>Le dépareillé.</b> Un client a renvoyé un 42 gauche et un 43 droit. Il a gardé l’autre mélange, celui qui lui allait.</div></li>
+      <li><div><b>Le Collectionneur.</b> 47 paires retournées cette année, 47 petits mots gentils. Le dernier : « Toujours un plaisir, à très vite ! »</div></li>
+      <li><div><b>Le festivalier.</b> Des baskets blanches, devenues grises, avec le bracelet du Rock en Seine encore accroché au lacet. Motif déclaré : « ne me convient pas ».</div></li>
+      <li><div><b>Le petit-déjeuner.</b> Une paire de Sprint renvoyée dans une boîte de Chocapic. Emballée avec soin, il faut le reconnaître.</div></li>
+      <li><div><b>Le mari honnête.</b> Un post-it jaune collé sur la boîte : « Désolé, ma femme n’aime pas. Moi si. »</div></li>
+      <li><div><b>Le colis à l’aveugle.</b> Un carton qui ne contenait pas des chaussures, mais une paire de pantoufles d’une autre marque. Toujours pas d’explication.</div></li>
+      <li><div><b>La chasse au trésor.</b> Le bac des objets trouvés de l’année : un Pass Navigo, une tétine, deux AirPods (pas la même couleur), et un ticket à gratter que personne n’ose gratter.</div></li>
+      <li><div><b>Le sportif du dimanche.</b> Des chaussures de running retournées avec 42 km au compteur de la montre du client, synchronisée et oubliée dans la boîte. Motif : « pas confortables sur la durée ».</div></li>
+      <li><div><b>Le fidèle du mois de janvier.</b> 1 340 colis reçus le 2 janvier. Record absolu. L’équipe a commandé des pizzas et mis les bacs dans le couloir.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="outils">
+  <div class="wrap">
+    <h2>Vos outils</h2>
+    <p class="prose">Vous avez 1h30. Aucun outil n’est imposé : venez avec votre LLM préféré (Claude, Gemini, ChatGPT ou autre) et vos outils de prototypage habituels.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Outil</th><th scope="col">À quoi il sert ici</th><th scope="col">Quand l’utiliser</th></tr></thead>
+        <tbody>
+          <tr><td>Coach produit (fichier .md)</td><td>Un fichier à glisser dans votre LLM préféré. Il ne connaît pas le cas au départ. Première chose à faire : lui donner le cas et les cinq interviews, en copier-coller ou en fichier joint. Ensuite il vous guide étape par étape : synthèse des interviews, choix du problème à attaquer, PRD court, prompt de prototypage.</td><td>Dès la première minute : vous le nourrissez, puis il devient votre fil conducteur</td></tr>
+          <tr><td>Votre LLM préféré</td><td>Claude, Gemini, ChatGPT ou autre : synthèse des interviews, hypothèses, chiffrage, prompts, préparation du pitch.</td><td>Tout au long de la production</td></tr>
+          <tr><td>Prototypage au choix</td><td>Claude Code ou Lovable pour une démo qui fonctionne vraiment, Stitch pour des maquettes d’écrans.</td><td>Une fois le problème choisi et le PRD posé</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Comment vous organiser</h3>
+    <p class="prose">Venez avec votre ordinateur. Chaque équipe dispose d’un Drive partagé : vous y déposez le cas, les livrables du Coach produit (fiche problème, PRD, prompt) et vos prompts, pour que chacun puisse reprendre la main à tout moment. Pour éviter qu’une seule personne porte tout le travail, voici quatre rôles à vous répartir. C’est une suggestion, pas une obligation.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Rôle</th><th scope="col">Ce qu’il fait</th><th scope="col">Outil principal</th></tr></thead>
+        <tbody>
+          <tr><td>Pilote du Coach produit</td><td>Nourrit le Coach produit, garde le fil des étapes, range les livrables dans le Drive</td><td>Coach produit, LLM</td></tr>
+          <tr><td>Maquette</td><td>Dessine les écrans de la solution</td><td>Stitch ou outil de votre choix</td></tr>
+          <tr><td>Prototype</td><td>Construit la démo qui fonctionne</td><td>Claude Code, Lovable</td></tr>
+          <tr><td>Chiffrage et pitch</td><td>Calcule le gain en euros, prépare le pitch de 7 à 10 minutes</td><td>LLM, Drive</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Le chemin conseillé</h3>
+    <div class="timeline" aria-label="Déroulé conseillé en 90 minutes">
+      <div class="t5"><b>5 min</b><span>Nourrir le Coach produit</span></div>
+      <div class="t15"><b>15 min</b><span>Comprendre et choisir le problème, avec un coach</span></div>
+      <div class="t10"><b>10 min</b><span>PRD et prompt</span></div>
+      <div class="t45"><b>45 min</b><span>Construire</span></div>
+      <div class="t15"><b>15 min</b><span>Préparer le pitch</span></div>
+    </div>
+    <p class="prose sub">Les coachs passent vous voir pendant la production. C’est pendant le cadrage, avant de lancer le prototype, qu’ils vous servent le plus.</p>
+  </div>
+</section>
+
+<section id="soiree">
+  <div class="wrap">
+    <h2>La soirée</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Horaire</th><th scope="col">Au programme</th></tr></thead>
+        <tbody>
+          <tr><td>18h00 – 18h30</td><td>Arrivée et présentation du cas</td></tr>
+          <tr><td>18h30 – 20h00</td><td>Production : 1h30 avec l’IA comme copilote. Une surprise vous attend en cours de route.</td></tr>
+          <tr><td>À partir de 20h00</td><td>Pitchs devant le jury : 7 à 10 minutes de pitch et démo par équipe, selon le nombre d’équipes (durée confirmée à 20h00), puis questions du jury et 1 minute pour passer à l’équipe suivante</td></tr>
+          <tr><td>Après les pitchs</td><td>Apéro pendant que le jury délibère</td></tr>
+          <tr><td>Ensuite</td><td>Débrief du jury et remise du prix</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">Hackathon Product Builders Paris, mercredi 9 décembre 2026. Pieds Nickelés est une marque fictive.</footer>
+</body>
+</html>
