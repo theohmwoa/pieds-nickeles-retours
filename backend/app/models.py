@@ -29,12 +29,18 @@ class Decision(str, Enum):
 
 class Order(BaseModel):
     id: str
+    customer_id: str | None = None
     customer: str
     product: str
     size: float
     color: str
     price: float
     delivered_on: date
+
+
+class Customer(BaseModel):
+    id: str
+    first_name: str
 
 
 class EligibilityResponse(BaseModel):

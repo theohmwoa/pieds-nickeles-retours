@@ -2,6 +2,7 @@ export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export type Order = {
   id: string;
+  customer_id?: string | null;
   customer: string;
   product: string;
   size: number;
@@ -44,6 +45,8 @@ async function json<T>(res: Response): Promise<T> {
 }
 
 export const api = {
+  customer: (id: string) => fetch(`${API_URL}/customers/${id}`).then(json<{ id: string; first_name: string }>),
+  customerOrders: (id: string) => fetch(`${API_URL}/customers/${id}/orders`).then(json<Order[]>),
   orders: () => fetch(`${API_URL}/orders`).then(json<Order[]>),
   eligibility: (id: string) => fetch(`${API_URL}/orders/${id}/eligibility`).then(json<Eligibility>),
   createReturn: (orderId: string, reason: ReturnReason, photo: File | null) => {

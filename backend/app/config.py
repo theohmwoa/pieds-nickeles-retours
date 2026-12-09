@@ -11,5 +11,7 @@ class Settings(BaseSettings):
 
     return_window_days: int = 60
 
+    database_url: str = "postgresql+psycopg://pn:pn@localhost:5432/pn"
+
 
 settings = Settings()

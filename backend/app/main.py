@@ -5,8 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import rules
 from .config import settings
-from .data import ORDERS
-from .models import EligibilityResponse, ImageAnalysis, Order, ReturnOutcome, ReturnReason
+from .data import CUSTOMERS, ORDERS
+from .models import Customer, EligibilityResponse, ImageAnalysis, Order, ReturnOutcome, ReturnReason
 from .vision import analyze_image
 
 app = FastAPI(title="Pieds Nickelés · Retours API")
@@ -24,6 +24,18 @@ TICKETS: dict[str, ReturnOutcome] = {}
 @app.get("/health")
 def health() -> dict:
     return {"ok": True, "vision": "llm" if settings.anthropic_api_key else "mock"}
+
+
+@app.get("/customers/{customer_id}", response_model=Customer)
+def get_customer(customer_id: str) -> Customer:
+    if customer_id not in CUSTOMERS:
+        raise HTTPException(404, "Client introuvable")
+    return CUSTOMERS[customer_id]
+
+
+@app.get("/customers/{customer_id}/orders", response_model=list[Order])
+def customer_orders(customer_id: str) -> list[Order]:
+    return sorted((o for o in ORDERS.values() if o.customer_id == customer_id), key=lambda o: o.delivered_on, reverse=True)
 
 
 @app.get("/orders", response_model=list[Order])

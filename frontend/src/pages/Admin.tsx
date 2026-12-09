@@ -12,7 +12,7 @@ export default function Admin() {
   }, []);
 
   return (
-    <section className="card wide">
+    <div className="legacy"><section className="card wide">
       <h1>Retours · vue entrepôt</h1>
       {rows.length === 0 ? (
         <p className="muted">Aucun ticket pour l'instant.</p>
@@ -42,6 +42,6 @@ export default function Admin() {
           </tbody>
         </table>
       )}
-    </section>
+    </section></div>
   );
 }
